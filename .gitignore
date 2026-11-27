@@ -1,0 +1,4 @@
+*.iso
+*.zip
+__pycache__/
+*.save

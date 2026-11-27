@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mustafa Factory ULTRA – KI OS-Baukasten</title>
+<link rel="icon" href="/logo.png" type="image/png">
+<style>
+  :root { --card: rgba(12, 25, 58, 0.88); --border: rgba(56, 189, 248, 0.48); --accent: #38bdf8; --gold: #facc15; --text: #f1f5f9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: radial-gradient(circle at top right, #1e1b4b, #050b1c 62%); color: var(--text); min-height: 100vh; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 18px 16px 60px; }
+  header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 18px; padding: 15px 20px; background: var(--card); border: 1px solid var(--border); border-radius: 18px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--gold); }
+  .brand h1 { margin: 0; font-size: 24px; background: linear-gradient(90deg, #fde047, #38bdf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .brand p { margin: 2px 0 0; font-size: 13px; color: #94a3b8; }
+  .pills { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+  .status-pill { padding: 7px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; background: rgba(34, 197, 94, 0.16); border: 1px solid rgba(74, 222, 128, 0.5); color: #86efac; display: flex; align-items: center; gap: 6px; }
+  .gh-login-btn { padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; background: linear-gradient(90deg, #eab308, #f97316); color: #050b1c; border: none; cursor: pointer; }
+  .logout-btn { padding: 6px 10px; border-radius: 999px; font-size: 11px; background: rgba(239, 68, 68, 0.2); border: 1px solid rgba(248, 113, 113, 0.5); color: #fecaca; cursor: pointer; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 18px; }
+  .device-card { background: rgba(15, 23, 54, 0.96); border: 2px solid var(--gold); border-radius: 18px; padding: 20px; margin-bottom: 18px; text-align: center; }
+  .code-big { font-size: 34px; font-weight: 900; letter-spacing: 5px; color: #fde047; background: rgba(5, 11, 28, 0.9); border: 1.5px dashed #38bdf8; border-radius: 14px; padding: 12px 24px; display: inline-block; margin: 10px 0; }
+  h2 { margin: 0 0 12px; font-size: 17px; color: #e2e8f0; }
+  .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .preset-btn { background: rgba(30, 58, 138, 0.55); border: 1px solid rgba(96, 165, 250, 0.4); color: #e0f2fe; padding: 8px 12px; border-radius: 10px; cursor: pointer; font-size: 12.5px; text-decoration: none; display: inline-block; }
+  textarea, input[type="text"] { width: 100%; background: rgba(6, 14, 36, 0.9); color: #fff; border: 1px solid rgba(96, 165, 250, 0.45); border-radius: 12px; padding: 11px; font-size: 14px; font-family: inherit; }
+  textarea { min-height: 70px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 12px; }
+  .label { font-size: 11.5px; color: var(--accent); font-weight: 700; text-transform: uppercase; margin-bottom: 6px; display: block; }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip { padding: 7px 11px; border-radius: 10px; font-size: 12.5px; cursor: pointer; background: rgba(15, 32, 74, 0.85); border: 1px solid rgba(148, 163, 184, 0.35); color: #cbd5e1; user-select: none; }
+  .chip.active { background: rgba(56, 189, 248, 0.25); border-color: var(--accent); color: #fff; font-weight: 600; }
+  .upload-box { background: rgba(7, 17, 43, 0.9); border: 1.5px dashed rgba(56, 189, 248, 0.55); border-radius: 14px; padding: 11px; }
+  .chk-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: #bae6fd; cursor: pointer; }
+  .laptop-bezel { background: #0f172a; border: 4px solid #334155; border-radius: 18px; padding: 10px; margin-top: 14px; box-shadow: 0 18px 40px rgba(0,0,0,0.6); }
+  .preview-stage { position: relative; height: 320px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(56, 189, 248, 0.5); background: linear-gradient(135deg, #09132e, #1e1b4b); background-size: cover; background-position: center; }
+  .pv-startmenu { position: absolute; left: 16px; bottom: 54px; width: 250px; height: 200px; border-radius: 15px; padding: 9px; border: 2px solid rgba(56, 189, 248, 0.85); background-color: rgba(10, 22, 54, 0.92); background-size: cover; background-position: center; display: flex; flex-direction: column; gap: 6px; box-shadow: 0 10px 28px rgba(0,0,0,0.65); }
+  .pv-sm-head { background: rgba(15, 34, 80, 0.88); border-radius: 8px; padding: 5px 8px; font-size: 10.5px; color: #cbd5e1; }
+  .pv-sm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; flex: 1; }
+  .pv-sm-tile { background: rgba(12, 26, 62, 0.86); border: 1px solid rgba(96, 165, 250, 0.45); border-radius: 8px; font-size: 9.5px; display: flex; align-items: center; justify-content: center; text-align: center; }
+  .pv-widgets { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 7px; width: 138px; }
+  .pv-wcard { background: rgba(11, 24, 58, 0.86); border: 1.5px solid rgba(56, 189, 248, 0.65); border-radius: 10px; padding: 6px 9px; font-size: 10.5px; }
+  .pv-taskbar { position: absolute; left: 3%; width: 94%; bottom: 8px; height: 36px; border-radius: 13px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; font-size: 11.5px; background-size: cover; background-position: center; border: 2px solid rgba(56, 189, 248, 0.85); background-color: rgba(10, 22, 54, 0.92); box-shadow: 0 0 12px rgba(56, 189, 248, 0.45); }
+  .pv-logo { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 1.5px solid #facc15; cursor: pointer; }
+  .build-btn { width: 100%; margin-top: 18px; padding: 15px; border: none; border-radius: 14px; background: linear-gradient(90deg, #0284c7, #6366f1); color: #fff; font-size: 16px; font-weight: 700; cursor: pointer; }
+  .build-btn:disabled { opacity: 0.6; cursor: wait; }
+  .hidden { display: none !important; }
+  .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 14px; }
+  .badge { padding: 6px 12px; border-radius: 10px; font-size: 13px; font-weight: 600; background: rgba(15, 34, 80, 0.9); border: 1px solid rgba(56, 189, 248, 0.4); color: #bae6fd; }
+  .pkg-list { display: flex; flex-wrap: wrap; gap: 7px; margin: 10px 0 16px; }
+  .pkg { background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.4); padding: 4px 10px; border-radius: 8px; font-size: 13px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .gh-btn { background: linear-gradient(90deg, #eab308, #f97316); color: #050b1c; border: none; padding: 14px 22px; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 15px; flex: 1; min-width: 240px; }
+  .dl-btn { background: linear-gradient(90deg, #16a34a, #059669); color: #fff; border: none; padding: 14px 20px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 14px; text-decoration: none; display: inline-block; }
+  .cloud-box { margin-top: 16px; background: rgba(5, 12, 32, 0.92); border: 1.5px solid var(--gold); border-radius: 14px; padding: 16px; }
+  .err-box { background: rgba(239, 68, 68, 0.18); border: 1px solid rgba(248, 113, 113, 0.6); color: #fecaca; padding: 14px; border-radius: 12px; margin-top: 12px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="/logo.png" onerror="this.style.display='none'" alt="Logo">
+      <div>
+        <h1>Mustafa Factory ULTRA</h1>
+        <p>Alle Treiber (WLAN, BT, Audio, Video, USB, SD, CD) • Voller Google Play Store • Eigene Bilder</p>
+      </div>
+    </div>
+    <div class="pills"><div id="gemPill" class="status-pill">Gemini...</div><div id="ghUserArea"></div></div>
+  </header>
+
+  <div id="deviceBox" class="device-card hidden">
+    <h2 style="color:#fde047; margin-bottom:6px;">🔐 Mit deinem eigenen GitHub-Konto verbinden</h2>
+    <p style="margin:0; color:#cbd5e1; font-size:14px;">1. Code kopieren &nbsp;→&nbsp; 2. Bei GitHub eingeben &amp; bestätigen:</p>
+    <div id="deviceCodeText" class="code-big">---- ----</div>
+    <div class="btn-row" style="justify-content:center; margin-top:8px;">
+      <button class="preset-btn" onclick="copyDeviceCode()">📋 Code kopieren</button>
+      <a id="deviceLink" href="https://github.com/login/device" target="_blank" class="gh-btn" style="flex:0; min-width:auto; text-decoration:none;">🌐 Code bei GitHub eingeben</a>
+      <button class="logout-btn" onclick="cancelDeviceLogin()">Abbrechen</button>
+    </div>
+    <p id="devicePollMsg" style="margin:12px 0 0; color:#93c5fd; font-size:13px;">⏳ Warte auf Bestätigung...</p>
+  </div>
+
+  <div class="card">
+    <h2>1. Linux-System &amp; Wunsch wählen</h2>
+    <div class="presets">
+      <button class="preset-btn" onclick="applyPreset('1zu1')">👑 1:1 Mustafa-System + Play Store</button>
+      <button class="preset-btn" onclick="applyPreset('kde')">💎 KDE Plasma 6 (Wayland)</button>
+      <button class="preset-btn" onclick="applyPreset('gnome')">✨ GNOME Modern</button>
+      <button class="preset-btn" onclick="applyPreset('gaming')">🎮 Gaming &amp; Android</button>
+      <button class="preset-btn" onclick="applyPreset('mini')">🪶 Ultra-Mini (LXDE)</button>
+    </div>
+    <textarea id="prompt" placeholder="Beschreibe dein Wunsch-System..."></textarea>
+    <div class="grid">
+      <div><span class="label">Systemname</span><input type="text" id="sysName" value="MustafasSystem"></div>
+      <div><span class="label">Basis-Version</span><div class="chips" id="distroChips"><div class="chip active" data-val="trixie">Debian 13 Stabil</div><div class="chip" data-val="forky">Debian Testing</div></div></div>
+    </div>
+    <div style="margin-top:12px;">
+      <span class="label">Desktop-System (alle inkl. volle Treiber &amp; Google Play!)</span>
+      <div class="chips" id="desktopChips">
+        <div class="chip active" data-val="XFCE">XFCE (Schnell &amp; 1:1 Glas)</div>
+        <div class="chip" data-val="KDE">KDE Plasma 6 (Wayland)</div>
+        <div class="chip" data-val="GNOME">GNOME (Wayland)</div>
+        <div class="chip" data-val="Cinnamon">Cinnamon</div>
+        <div class="chip" data-val="MATE">MATE</div>
+        <div class="chip" data-val="LXQt">LXQt</div>
+        <div class="chip" data-val="LXDE">LXDE</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>2. Alle Bilder (Logo, Hintergrund, Startmenü, Taskleiste) &amp; Live-Vorschau vor ISO / ZIP</h2>
+    <div class="grid">
+      <div><span class="label">Taskleisten-Farbe</span><div class="chips" id="tbStyleChips"><div class="chip active" data-val="blue_glass">🌌 Blau Glas</div><div class="chip" data-val="black_gold">👑 Schwarz-Gold</div><div class="chip" data-val="cyber_purple">🔮 Cyber Lila</div><div class="chip" data-val="light_glass">❄️ Hell-Glas</div><div class="chip" data-val="emerald">💚 Emerald</div></div></div>
+      <div><span class="label">Taskleisten-Position</span><div class="chips" id="tbPosChips"><div class="chip active" data-val="bottom_float">Unten schwebend</div><div class="chip" data-val="bottom_full">Unten voll</div><div class="chip" data-val="top_float">Oben schwebend</div></div></div>
+    </div>
+    <div class="grid">
+      <div class="upload-box"><span class="label">1. Start- &amp; Boot-Logo</span><input type="file" accept="image/*" onchange="loadImg(this, v => { logoB64 = v; updatePreview(); })"></div>
+      <div class="upload-box"><span class="label">2. Komplettes Hintergrundbild</span><input type="file" accept="image/*" onchange="loadImg(this, v => { wallB64 = v; updatePreview(); })"></div>
+      <div class="upload-box"><span class="label">3. Startmenü-Bild (wo Apps sind!)</span><input type="file" accept="image/*" onchange="loadImg(this, v => { smB64 = v; updatePreview(); })"></div>
+      <div class="upload-box"><span class="label">4. Taskleisten-Bild</span><input type="file" accept="image/*" onchange="loadImg(this, v => { tbB64 = v; updatePreview(); })"></div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:10px;">
+      <label class="chk-row" style="margin:0;"><input type="checkbox" id="veilMockup" checked> Alte gemalte Menüs abdecken</label>
+      <button class="preset-btn" onclick="togglePreviewMenu()">👁 Startmenü in Vorschau Auf/Zu (oder Logo in Leiste klicken)</button>
+    </div>
+
+    <div class="laptop-bezel">
+      <div style="font-size:11px; color:#94a3b8; margin-bottom:6px; display:flex; justify-content:space-between;">
+        <span>💻 Vorschau: So sieht dein Laptop direkt nach dem Start aus (vor dem ISO/ZIP-Erstellen)</span>
+        <span>📶 WLAN • 🔵 Bluetooth • 🔊 Ton • 💾 USB/SD/CD • 📱 Play Store</span>
+      </div>
+      <div id="livePreview" class="preview-stage">
+        <div style="position:absolute; left:12px; top:10px; font-size:10px; line-height:1.5; text-shadow:0 1px 3px #000;"><div>🏠 Mustafa</div><div>💻 Dieser PC</div><div>🗑 Papierkorb</div></div>
+        <div id="pvStartMenu" class="pv-startmenu">
+          <div class="pv-sm-head">🔍 Apps, Dateien, Einstellungen suchen...</div>
+          <div class="pv-sm-grid">
+            <div class="pv-sm-tile">🌐 Browser</div><div class="pv-sm-tile">📱 Play Store</div><div class="pv-sm-tile">📷 Kamera</div>
+            <div class="pv-sm-tile">📁 Explorer</div><div class="pv-sm-tile">>_ Terminal</div><div class="pv-sm-tile">🛍 App Store</div>
+            <div class="pv-sm-tile">🎵 Spotify</div><div class="pv-sm-tile">💬 Discord</div><div class="pv-sm-tile">⚙ Settings</div>
+          </div>
+        </div>
+        <div class="pv-widgets">
+          <div class="pv-wcard"><b>14:20</b> • ☀ 15°C</div>
+          <div class="pv-wcard">⚙ RAM 340 MB<br>🌿 Sehr sparsam</div>
+          <div class="pv-wcard">👑 Smart Turbo ✅</div>
+        </div>
+        <div id="pvTaskbar" class="pv-taskbar">
+          <div style="display:flex; align-items:center; gap:7px;"><img id="pvLogoImg" class="pv-logo" src="/logo.png" onclick="togglePreviewMenu()" title="Startmenü Auf/Zu" onerror="this.style.display='none'"><span>🔍 📁 🌐 >_ 📷 🛍 <b>📱Play</b></span></div>
+          <span>📶 🔊 🔋 14:20</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:14px;">
+      <span class="label">Fest eingebaute Treiber &amp; Extras</span>
+      <div class="chips" id="featChips">
+        <div class="chip active" data-val="Alle Treiber (WLAN, Bluetooth, Video, Ton, USB, SD, CD)">🧩 Alle Hardware-Treiber</div>
+        <div class="chip active" data-val="Voller Google Play Store über Waydroid Wayland">📱 Voller Google Play Store</div>
+        <div class="chip active" data-val="ZRAM Speedboost">⚡ ZRAM Speedboost</div>
+        <div class="chip active" data-val="Firefox">🦊 Firefox</div>
+        <div class="chip" data-val="LibreOffice">📄 LibreOffice</div>
+        <div class="chip active" data-val="VLC">🎬 VLC Media</div>
+        <div class="chip" data-val="Steam / Gaming">🎮 Gaming-Tools</div>
+      </div>
+    </div>
+
+    <button id="buildBtn" class="build-btn" onclick="generateOS()">✨ 3. System mit Google Gemini entwerfen</button>
+    <div id="errBox" class="err-box hidden"></div>
+  </div>
+
+  <div id="resultCard" class="card hidden">
+    <h2 id="resTitle" style="font-size:22px; color:#fde047;"></h2>
+    <p id="resTagline" style="color:#93c5fd; margin-top:0;"></p>
+    <div class="meta-row">
+      <div class="badge" id="resModel"></div>
+      <div class="badge" id="resRam"></div>
+      <div class="badge" id="resIso"></div>
+      <div class="badge">🧩 Alle Treiber + 📱 Google Play ✅</div>
+    </div>
+    <p id="resSummary" style="line-height:1.55;"></p>
+    <div class="pkg-list" id="resPkgs"></div>
+    <div class="btn-row">
+      <button id="ghBuildBtn" class="gh-btn" onclick="startCloudBuild()">🚀 In meinem GitHub-Konto zur .iso bauen!</button>
+      <button class="dl-btn" onclick="downloadZip()">📦 Nur .zip laden</button>
+    </div>
+    <div id="cloudBox" class="cloud-box hidden">
+      <h3 style="margin:0 0 8px; color:#fde047;">☁️ GitHub Cloud-Bau</h3>
+      <div id="cloudStatus" style="font-size:15px; margin-bottom:8px;">Starte Upload...</div>
+      <div id="cloudLinks" class="btn-row" style="margin-top:10px;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+let lastResult = null, logoB64 = "", wallB64 = "", tbB64 = "", smB64 = "", pollTimer = null, authTimer = null, ghUser = "";
+
+function singleSel(id, cb) {
+  document.querySelectorAll(`#${id} .chip`).forEach(ch => ch.addEventListener('click', () => {
+    document.querySelectorAll(`#${id} .chip`).forEach(x => x.classList.remove('active')); ch.classList.add('active'); if (cb) cb();
+  }));
+}
+function getSel(id) { return document.querySelector(`#${id} .chip.active`)?.dataset.val || ''; }
+function setSel(id, val) { document.querySelectorAll(`#${id} .chip`).forEach(x => x.classList.toggle('active', x.dataset.val === val)); }
+singleSel('distroChips'); singleSel('desktopChips'); singleSel('tbStyleChips', updatePreview); singleSel('tbPosChips', updatePreview);
+document.querySelectorAll('#featChips .chip').forEach(ch => ch.addEventListener('click', () => ch.classList.toggle('active')));
+
+function loadImg(inp, setter) {
+  const f = inp.files && inp.files[0]; if (!f) return;
+  const r = new FileReader(); r.onload = () => setter(r.result); r.readAsDataURL(f);
+}
+function togglePreviewMenu() { document.getElementById('pvStartMenu').classList.toggle('hidden'); }
+
+const PV_STYLES = {
+  blue_glass: { bg: "rgba(10, 22, 54, 0.90)", bd: "rgba(56, 189, 248, 0.85)", fg: "#f8fafc" },
+  black_gold: { bg: "rgba(8, 8, 14, 0.92)", bd: "rgba(250, 204, 21, 0.88)", fg: "#fef08a" },
+  cyber_purple: { bg: "rgba(28, 10, 56, 0.90)", bd: "rgba(232, 121, 249, 0.85)", fg: "#f5d0fe" },
+  light_glass: { bg: "rgba(241, 245, 249, 0.88)", bd: "rgba(56, 189, 248, 0.75)", fg: "#0f172a" },
+  emerald: { bg: "rgba(6, 36, 26, 0.90)", bd: "rgba(52, 211, 153, 0.85)", fg: "#ecfdf5" }
+};
+function updatePreview() {
+  const stage = document.getElementById('livePreview'), tb = document.getElementById('pvTaskbar'), sm = document.getElementById('pvStartMenu'), logoImg = document.getElementById('pvLogoImg');
+  if (wallB64) stage.style.backgroundImage = `url(${wallB64})`;
+  if (smB64) sm.style.backgroundImage = `url(${smB64})`;
+  if (logoB64) { logoImg.src = logoB64; logoImg.style.display = "block"; }
+  const st = PV_STYLES[getSel('tbStyleChips')] || PV_STYLES.blue_glass;
+  tb.style.backgroundColor = st.bg; tb.style.borderColor = st.bd; tb.style.color = st.fg;
+  tb.style.backgroundImage = tbB64 ? `url(${tbB64})` : "none";
+  const pos = getSel('tbPosChips');
+  tb.style.top = (pos === 'top_float') ? '8px' : 'auto';
+  tb.style.bottom = (pos === 'top_float') ? 'auto' : (pos === 'bottom_full' ? '0px' : '8px');
+  tb.style.left = (pos === 'bottom_full') ? '0%' : '3%';
+  tb.style.width = (pos === 'bottom_full') ? '100%' : '94%';
+  tb.style.borderRadius = (pos === 'bottom_full') ? '0px' : '13px';
+  sm.style.bottom = (pos === 'top_float') ? '14px' : '54px';
+}
+
+function applyPreset(t) {
+  if (t === '1zu1') { document.getElementById('sysName').value = 'MustafasSystem'; setSel('desktopChips', 'XFCE'); document.getElementById('prompt').value = '1:1 System mit Glas-Taskleiste, Startmenü-Bild, Widgets, vollem Google Play Store (Waydroid Wayland) und allen Treibern.'; }
+  else if (t === 'kde') { document.getElementById('sysName').value = 'MustafaPlasmaOS'; setSel('desktopChips', 'KDE'); document.getElementById('prompt').value = 'Modernes KDE Plasma 6 Wayland System mit Google Play Store und allen Hardware-Treibern.'; }
+  else if (t === 'gnome') { document.getElementById('sysName').value = 'MustafaGnomeOS'; setSel('desktopChips', 'GNOME'); document.getElementById('prompt').value = 'GNOME Wayland System mit Google Play Store und allen Hardware-Treibern.'; }
+  else if (t === 'gaming') { document.getElementById('sysName').value = 'MustafaGamingOS'; setSel('desktopChips', 'XFCE'); document.getElementById('prompt').value = 'Gaming- & Android-System mit Google Play Store, Vulkan, Video/Audio Treibern und maximaler Leistung.'; }
+  else { document.getElementById('sysName').value = 'MustafaMiniOS'; setSel('desktopChips', 'LXDE'); document.getElementById('prompt').value = 'Sparsames System für alte Laptops mit allen Treibern und Google Play Store.'; }
+}
+
+function renderGithubHeader(user, avatar) {
+  ghUser = user || ""; const area = document.getElementById('ghUserArea'); area.innerHTML = "";
+  if (ghUser) {
+    const pill = document.createElement('div'); pill.className = 'status-pill';
+    if (avatar) { const im = document.createElement('img'); im.src = avatar; im.style.cssText = "width:18px;height:18px;border-radius:50%;"; pill.appendChild(im); }
+    const sp = document.createElement('span'); sp.textContent = `@${ghUser} ✅`; pill.appendChild(sp);
+    const outBtn = document.createElement('button'); outBtn.className = 'logout-btn'; outBtn.textContent = 'Abmelden';
+    outBtn.onclick = async () => { await fetch('/api/auth/github/logout', {method:'POST'}); renderGithubHeader("", ""); };
+    area.appendChild(pill); area.appendChild(outBtn);
+  } else {
+    const btn = document.createElement('button'); btn.className = 'gh-login-btn'; btn.textContent = '🔗 Mit eigenem GitHub anmelden'; btn.onclick = startGithubLogin; area.appendChild(btn);
+  }
+}
+fetch('/api/status').then(r => r.json()).then(d => {
+  document.getElementById('gemPill').textContent = d.key_configured ? 'Gemini: Bereit ✅' : 'Gemini fehlt ⚠️';
+  renderGithubHeader(d.github_user, d.github_avatar);
+});
+
+async function startGithubLogin() {
+  if (authTimer) clearInterval(authTimer);
+  const box = document.getElementById('deviceBox'), codeEl = document.getElementById('deviceCodeText'), msgEl = document.getElementById('devicePollMsg');
+  box.classList.remove('hidden'); codeEl.textContent = 'LÄDT...'; msgEl.textContent = '⏳ Hole Code von GitHub...'; box.scrollIntoView({ behavior: 'smooth' });
+  try {
+    const res = await (await fetch('/api/auth/github/start', { method: 'POST' })).json();
+    if (res.error) throw new Error(res.error);
+    codeEl.textContent = res.user_code; document.getElementById('deviceLink').href = res.verification_uri || 'https://github.com/login/device';
+    msgEl.textContent = '⏳ Code bei GitHub eingeben und bestätigen...';
+    let waitMs = ((res.interval || 5) + 1) * 1000;
+    const pollFn = async () => {
+      try {
+        const pr = await (await fetch('/api/auth/github/poll', { method: 'POST' })).json();
+        if (pr.status === 'ok') { clearInterval(authTimer); box.classList.add('hidden'); renderGithubHeader(pr.user, pr.avatar); }
+        else if (pr.status === 'slow_down') { clearInterval(authTimer); waitMs += 5000; authTimer = setInterval(pollFn, waitMs); }
+        else if (pr.status === 'error') { clearInterval(authTimer); msgEl.textContent = '❌ ' + (pr.error || 'Abgebrochen'); }
+      } catch (e) {}
+    };
+    authTimer = setInterval(pollFn, waitMs);
+  } catch (e) { msgEl.textContent = '❌ Fehler: ' + e.message; }
+}
+function copyDeviceCode() { navigator.clipboard.writeText(document.getElementById('deviceCodeText').textContent.trim()); }
+function cancelDeviceLogin() { if (authTimer) clearInterval(authTimer); document.getElementById('deviceBox').classList.add('hidden'); }
+
+async function generateOS() {
+  const btn = document.getElementById('buildBtn'), err = document.getElementById('errBox');
+  err.classList.add('hidden'); btn.disabled = true; btn.textContent = '⏳ Google Gemini entwirft...';
+  const features = Array.from(document.querySelectorAll('#featChips .chip.active')).map(c => c.dataset.val);
+  try {
+    const resp = await fetch('/api/generate', {
+      method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ name: document.getElementById('sysName').value.trim() || 'MustafaOS', prompt: document.getElementById('prompt').value.trim() || 'Schnelles System mit allen Treibern und Google Play', desktop: getSel('desktopChips'), distro: getSel('distroChips'), features })
+    });
+    const d = await resp.json();
+    if (!resp.ok || d.error) throw new Error(d.error || 'Fehler');
+    lastResult = d;
+    document.getElementById('resTitle').textContent = d.system_name || 'MustafaOS';
+    document.getElementById('resTagline').textContent = d.tagline || '';
+    document.getElementById('resModel').textContent = 'KI: ' + (d.model_used || 'Gemini');
+    document.getElementById('resRam').textContent = 'RAM: ' + (d.est_ram_idle || '-');
+    document.getElementById('resIso').textContent = 'ISO: ' + (d.est_iso_size || '-');
+    document.getElementById('resSummary').textContent = d.summary || '';
+    const pkgs = document.getElementById('resPkgs'); pkgs.innerHTML = '';
+    (d.packages || []).forEach(pk => { const s = document.createElement('span'); s.className = 'pkg'; s.textContent = pk; pkgs.appendChild(s); });
+    document.getElementById('cloudBox').classList.add('hidden');
+    document.getElementById('resultCard').classList.remove('hidden');
+    document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth' });
+  } catch (e) { err.textContent = 'Fehler: ' + e.message; err.classList.remove('hidden'); }
+  finally { btn.disabled = false; btn.textContent = '✨ 3. System mit Google Gemini entwerfen'; }
+}
+
+function buildPayload() {
+  return Object.assign({}, lastResult, {
+    desktop: getSel('desktopChips'), distro: getSel('distroChips'),
+    taskbar_style: getSel('tbStyleChips'), taskbar_pos: getSel('tbPosChips'),
+    veil_mockup: document.getElementById('veilMockup').checked,
+    logo_b64: logoB64, wallpaper_b64: wallB64, taskbar_b64: tbB64, startmenu_b64: smB64
+  });
+}
+
+async function startCloudBuild() {
+  if (!lastResult) return;
+  if (!ghUser) { await startGithubLogin(); return; }
+  const ghBtn = document.getElementById('ghBuildBtn'), cbox = document.getElementById('cloudBox'), cstat = document.getElementById('cloudStatus'), clinks = document.getElementById('cloudLinks');
+  ghBtn.disabled = true; cbox.classList.remove('hidden'); clinks.innerHTML = '';
+  cstat.textContent = `⏳ Lade System + alle Treiber + Bilder in GitHub (@${ghUser}) hoch...`;
+  if (pollTimer) clearInterval(pollTimer);
+  try {
+    const resp = await fetch('/api/github-build', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(buildPayload()) });
+    const d = await resp.json();
+    if (resp.status === 401) { ghBtn.disabled = false; await startGithubLogin(); return; }
+    if (!resp.ok || d.error) throw new Error(d.error || 'GitHub Fehler');
+    cstat.textContent = `✅ Hochgeladen zu ${d.full_name}! GitHub baut deine ISO (ca. 12-15 Min)...`;
+    const aLive = document.createElement('a'); aLive.href = d.actions_url; aLive.target = '_blank'; aLive.className = 'preset-btn'; aLive.textContent = '👀 Bau-Log auf GitHub'; clinks.appendChild(aLive);
+    pollTimer = setInterval(async () => {
+      try {
+        const sr = await fetch('/api/github-status?repo=' + encodeURIComponent(d.full_name));
+        const sd = await sr.json();
+        cstat.textContent = `Status: ${sd.status || '-'}  |  Aktuell: ${sd.step || '...'}`;
+        if (sd.status === 'completed') {
+          clearInterval(pollTimer); ghBtn.disabled = false;
+          if (sd.assets && sd.assets.length > 0) {
+            clinks.innerHTML = '';
+            sd.assets.forEach(asset => {
+              const dl = document.createElement('a'); dl.href = asset.url; dl.className = 'dl-btn';
+              dl.textContent = `⬇ ${asset.name} (${asset.size_mb} MB) herunterladen`; clinks.appendChild(dl);
+            });
+          }
+        }
+      } catch (e) {}
+    }, 6000);
+  } catch (e) { cstat.textContent = '❌ Fehler: ' + e.message; ghBtn.disabled = false; }
+}
+
+async function downloadZip() {
+  if (!lastResult) return;
+  const resp = await fetch('/api/download-zip', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(buildPayload()) });
+  const blob = await resp.blob(); const url = URL.createObjectURL(blob);
+  const a = document.createElement('a'); a.href = url; a.download = (lastResult.system_name || 'mustafa-os').toLowerCase().replace(/[^a-z0-9_-]/g, '-') + '-factory.zip'; a.click(); URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>
